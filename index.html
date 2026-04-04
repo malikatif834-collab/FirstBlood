@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>GestureFlow - AI Gesture Music</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+      <div id="mode-indicator">
+        <span id="mode-icon">🥁</span>
+        <span id="mode-name">Drum Kit</span>
+      </div>
+      <div id="tuning-info">
+        <span id="root-note">C</span>
+        <span id="scale-name">Major</span>
+      </div>
+      <div id="fps-counter">-- FPS</div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+      <div id="splash-content">
+        <h1>GestureFlow</h1>
+        <p>Play music with your body</p>
+        <div id="splash-instructions">
+          <p>Use your camera to track gestures and trigger instruments</p>
+          <p>Strike downward to hit drums &bull; Raise hands to change pitch</p>
+          <p>Spread hands for reverb &bull; Pinch to switch modes</p>
+        </div>
+        <button id="start-btn">Tap to Start</button>
+      </div>
+    </div>
+
+    <!-- Gesture Guide (toggled with spacebar or ? button) -->
+    <div id="gesture-guide" class="hidden">
+      <div id="guide-content">
+        <h2>Gesture Guide</h2>
+        <div class="guide-row"><span class="guide-gesture">Strike Down</span><span class="guide-action">Hit drum / trigger note</span></div>
+        <div class="guide-row"><span class="guide-gesture">Hand Height</span><span class="guide-action">Control pitch</span></div>
+        <div class="guide-row"><span class="guide-gesture">Spread Hands</span><span class="guide-action">Reverb / filter</span></div>
+        <div class="guide-row"><span class="guide-gesture">Finger Spread</span><span class="guide-action">Modulation</span></div>
+        <div class="guide-row"><span class="guide-gesture">Pinch (thumb+index)</span><span class="guide-action">Switch instrument</span></div>
+        <div class="guide-row"><span class="guide-gesture">Wrist Rotate</span><span class="guide-action">Change scale</span></div>
+        <button id="guide-close">Got it</button>
+      </div>
+    </div>
+
+    <!-- Help button -->
+    <button id="help-btn" class="hidden" title="Gesture Guide (Space)">?</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

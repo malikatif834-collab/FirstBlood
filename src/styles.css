@@ -1,0 +1,292 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0f;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#camera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  z-index: 10;
+  pointer-events: none;
+}
+
+#mode-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+#mode-icon {
+  font-size: 24px;
+}
+
+#tuning-info {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+#root-note {
+  color: #00f0ff;
+  font-weight: 700;
+}
+
+#scale-name {
+  color: #ff00ff;
+}
+
+#fps-counter {
+  font-size: 12px;
+  opacity: 0.4;
+  font-family: monospace;
+}
+
+/* Splash Screen */
+#splash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #0a0a2e 0%, #0a0a0f 70%);
+  z-index: 100;
+  transition: opacity 0.5s ease;
+}
+
+#splash.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#splash-content {
+  text-align: center;
+  max-width: 500px;
+  padding: 20px;
+}
+
+#splash-content h1 {
+  font-size: 64px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00f0ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  letter-spacing: -2px;
+}
+
+#splash-content > p {
+  font-size: 18px;
+  opacity: 0.6;
+  margin-bottom: 32px;
+}
+
+#splash-instructions {
+  margin-bottom: 40px;
+  text-align: left;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#splash-instructions p {
+  font-size: 14px;
+  opacity: 0.7;
+  line-height: 1.8;
+}
+
+#start-btn {
+  padding: 16px 48px;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #00f0ff, #8800ff);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+#start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(0, 240, 255, 0.5);
+}
+
+#start-btn:active {
+  transform: scale(0.98);
+}
+
+/* Gesture Guide */
+#gesture-guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 15, 0.9);
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+
+#gesture-guide.hidden {
+  display: none;
+}
+
+#guide-content {
+  max-width: 400px;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#guide-content h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #00f0ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.guide-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.guide-gesture {
+  color: #00f0ff;
+  font-weight: 600;
+}
+
+.guide-action {
+  opacity: 0.7;
+}
+
+#guide-close {
+  margin-top: 20px;
+  padding: 10px 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#guide-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Help Button */
+#help-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+}
+
+#help-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#help-btn.hidden {
+  display: none;
+}
+
+/* Zone flash effect */
+.zone-flash {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  animation: zoneFlash 0.4s ease-out forwards;
+}
+
+@keyframes zoneFlash {
+  0% { transform: scale(0.2); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #splash-content h1 {
+    font-size: 42px;
+  }
+
+  #splash-content > p {
+    font-size: 15px;
+  }
+
+  #mode-indicator {
+    font-size: 15px;
+  }
+
+  #hud {
+    padding: 10px 14px;
+  }
+}
