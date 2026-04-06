@@ -258,6 +258,235 @@ html, body {
   display: none;
 }
 
+/* ─── Privacy Control Panel ──────────────────────────────────────────────── */
+
+#privacy-panel {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  z-index: 30;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+#privacy-panel-toggle {
+  width: 20px;
+  background: rgba(0, 8, 20, 0.85);
+  border: 1px solid #0A4060;
+  border-right: none;
+  color: #00E5FF;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+}
+
+#privacy-panel-toggle:hover {
+  background: rgba(0, 30, 60, 0.9);
+}
+
+#privacy-panel-inner {
+  width: 230px;
+  background: rgba(0, 8, 20, 0.90);
+  border: 1px solid #0A4060;
+  border-right: none;
+  padding: 12px 14px;
+  overflow-y: auto;
+  max-height: 90vh;
+  transition: width 0.25s ease;
+}
+
+#privacy-panel.collapsed #privacy-panel-inner {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.panel-section {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #0A3050;
+}
+
+.panel-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.panel-title {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #00E5FF;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.face-mode-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.mode-btn {
+  padding: 4px 8px;
+  font-size: 9px;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 1px;
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid #0A4060;
+  color: #8ECFDB;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mode-btn:hover {
+  background: rgba(0, 50, 80, 0.8);
+  border-color: #00E5FF;
+}
+
+.mode-btn.active {
+  background: rgba(0, 100, 140, 0.5);
+  border-color: #00E5FF;
+  color: #00E5FF;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 9px;
+  color: #8ECFDB;
+}
+
+.slider-row label {
+  width: 55px;
+  flex-shrink: 0;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: #00E5FF;
+  height: 3px;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  color: #8ECFDB;
+  margin-bottom: 8px;
+}
+
+.toggle-row input[type="checkbox"] {
+  accent-color: #00E5FF;
+  width: 14px;
+  height: 14px;
+}
+
+.panel-stat {
+  font-size: 9px;
+  color: #8ECFDB;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  color: #00E5FF;
+  font-weight: bold;
+}
+
+.panel-note {
+  font-size: 8px;
+  color: #446070;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 8px 0;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-family: 'Courier New', Courier, monospace;
+  background: rgba(0, 80, 120, 0.5);
+  border: 1px solid #00E5FF;
+  color: #00E5FF;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.action-btn:hover {
+  background: rgba(0, 120, 180, 0.5);
+}
+
+/* ─── Stream Share Modal ─────────────────────────────────────────────────── */
+
+#stream-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 8, 20, 0.95);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+#stream-modal-inner {
+  width: 90%;
+  max-width: 960px;
+  border: 1px solid #00E5FF;
+  background: rgba(0, 15, 35, 0.98);
+}
+
+#stream-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid #0A4060;
+  font-size: 11px;
+  color: #00E5FF;
+  letter-spacing: 1px;
+}
+
+#stream-modal-close {
+  background: none;
+  border: none;
+  color: #00E5FF;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#stream-preview {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: #000;
+  display: block;
+}
+
+#stream-modal-info {
+  padding: 10px 16px;
+  font-size: 10px;
+  color: #446070;
+}
+
+/* ─── Override video element — hidden in privacy mode (canvas handles display) */
+
+#camera {
+  opacity: 0 !important;   /* canvas draws the video in privacy mode */
+}
+
 /* Zone flash effect */
 .zone-flash {
   position: absolute;

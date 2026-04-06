@@ -1,5 +1,7 @@
 const isMobile = () => window.innerWidth <= 768;
 
+let _rawVideoStream = null;
+
 export async function initCamera(videoElement) {
   const constraints = {
     video: {
@@ -12,6 +14,7 @@ export async function initCamera(videoElement) {
 
   try {
     const stream = await navigator.mediaDevices.getUserMedia(constraints);
+    _rawVideoStream = stream;
     videoElement.srcObject = stream;
     await new Promise((resolve) => {
       videoElement.onloadedmetadata = resolve;
@@ -24,6 +27,11 @@ export async function initCamera(videoElement) {
     }
     throw new Error(`Camera error: ${err.message}`);
   }
+}
+
+/** Returns the raw (unprocessed) video MediaStream for use by the privacy engine. */
+export function getRawVideoStream() {
+  return _rawVideoStream;
 }
 
 export function setupCanvas(canvas, videoWidth, videoHeight) {

@@ -6,6 +6,9 @@ import { Renderer } from './renderer.js';
 import { ParticleSystem } from './particles.js';
 import { UI } from './ui.js';
 import { COLORS } from './constants.js';
+import { initPrivacyEngine, privacyEngineFrame, getEngineState } from './privacy/privacyEngine.js';
+import { drawPrivacyHUD } from './ui/privacyHUD.js';
+import { initControlPanel, updateControlPanelState } from './ui/controlPanel.js';
 
 // DOM elements
 const video = document.getElementById('camera');
@@ -20,6 +23,11 @@ const ui = new UI();
 let renderer = null;
 let running = false;
 let lastFrameTime = 0;
+let ctx = null;
+let displayWidth = 0;
+let displayHeight = 0;
+let privacyMode = true;   // privacy mode active by default
+let currentFps = 0;
 
 // --- Event wiring ---
 
@@ -66,7 +74,10 @@ ui.onStart(async () => {
     const { width, height } = await initCamera(video);
 
     // Setup canvas
-    const { ctx, displayWidth, displayHeight } = setupCanvas(canvas, width, height);
+    const canvasSetup = setupCanvas(canvas, width, height);
+    ctx = canvasSetup.ctx;
+    displayWidth  = canvasSetup.displayWidth;
+    displayHeight = canvasSetup.displayHeight;
     renderer = new Renderer(ctx, displayWidth, displayHeight, particles);
 
     ui.startBtn.textContent = 'Loading AI models...';
@@ -76,6 +87,16 @@ ui.onStart(async () => {
 
     // Init audio (must be triggered by user gesture)
     await instrumentEngine.init();
+
+    // Init privacy engine (async — face landmarker + voice load in background)
+    initPrivacyEngine(canvas, {
+      fps: 30,
+      enableVoice: true,
+      onStateChange: (state) => updateControlPanelState(state),
+    });
+
+    // Init control panel UI
+    initControlPanel();
 
     // Set initial UI state
     ui.setMode(gestureEngine.getCurrentMode());
@@ -104,7 +125,8 @@ function loop(timestamp) {
   // Skip frames if tab is hidden (dt > 200ms)
   if (dt > 200) return;
 
-  // Update FPS
+  // Track FPS
+  currentFps = dt > 0 ? 1000 / dt : 0;
   ui.updateFPS(dt);
 
   // Detect pose
@@ -113,31 +135,51 @@ function loop(timestamp) {
   // Update gesture engine
   gestureEngine.update(landmarks, timestamp);
 
-  // Render
-  renderer.clear();
-  renderer.drawZones(gestureEngine.getCurrentMode().id);
+  if (privacyMode) {
+    // Privacy mode: clear canvas, draw video with face obfuscation, then overlays + HUD
+    ctx.clearRect(0, 0, displayWidth, displayHeight);
 
-  // Draw motion trails
-  const trails = [];
-  const leftTrail = gestureEngine.getTrail('left');
-  const rightTrail = gestureEngine.getTrail('right');
-  if (leftTrail.length > 1) trails.push({ points: leftTrail, color: COLORS.skeletonAlt });
-  if (rightTrail.length > 1) trails.push({ points: rightTrail, color: COLORS.skeleton });
-  renderer.drawTrails(trails);
+    // Run privacy engine (draws video frame + obfuscation onto canvas)
+    privacyEngineFrame(ctx, video, displayWidth, displayHeight, timestamp);
 
-  // Draw skeleton + hands
-  renderer.drawSkeleton(landmarks.poseLandmarks);
-  renderer.drawHands(landmarks.leftHand, landmarks.rightHand);
+    // Draw semi-transparent zone grid on top
+    renderer.drawZones(gestureEngine.getCurrentMode().id);
 
-  // Draw particles
-  renderer.drawParticles(dt);
+    // Draw gesture skeleton + hands as overlay
+    renderer.drawSkeleton(landmarks.poseLandmarks);
+    renderer.drawHands(landmarks.leftHand, landmarks.rightHand);
+    renderer.drawParticles(dt);
+
+    // Draw JARVIS HUD (topmost layer)
+    const engineState = getEngineState();
+    drawPrivacyHUD(ctx, engineState, displayWidth, displayHeight, currentFps);
+
+  } else {
+    // Standard gesture mode (no privacy)
+    renderer.clear();
+    renderer.drawZones(gestureEngine.getCurrentMode().id);
+
+    const trails = [];
+    const leftTrail  = gestureEngine.getTrail('left');
+    const rightTrail = gestureEngine.getTrail('right');
+    if (leftTrail.length > 1)  trails.push({ points: leftTrail,  color: COLORS.skeletonAlt });
+    if (rightTrail.length > 1) trails.push({ points: rightTrail, color: COLORS.skeleton });
+    renderer.drawTrails(trails);
+
+    renderer.drawSkeleton(landmarks.poseLandmarks);
+    renderer.drawHands(landmarks.leftHand, landmarks.rightHand);
+    renderer.drawParticles(dt);
+  }
 }
 
 // --- Handle resize ---
 
 window.addEventListener('resize', () => {
   if (!renderer) return;
-  const { ctx, displayWidth, displayHeight } = setupCanvas(canvas, video.videoWidth, video.videoHeight);
+  const setup = setupCanvas(canvas, video.videoWidth, video.videoHeight);
+  ctx = setup.ctx;
+  displayWidth  = setup.displayWidth;
+  displayHeight = setup.displayHeight;
   renderer.ctx = ctx;
   renderer.resize(displayWidth, displayHeight);
 });
