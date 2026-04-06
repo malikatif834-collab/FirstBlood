@@ -2,6 +2,7 @@
 
 let poseLandmarker = null;
 let handLandmarker = null;
+let faceLandmarker = null;
 let vision = null;
 
 const CDN_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm';
@@ -9,7 +10,7 @@ const CDN_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wa
 export async function initPoseDetection() {
   // Dynamically import from CDN
   const visionModule = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest');
-  const { FilesetResolver, PoseLandmarker, HandLandmarker } = visionModule;
+  const { FilesetResolver, PoseLandmarker, HandLandmarker, FaceLandmarker } = visionModule;
 
   vision = visionModule;
 
@@ -35,6 +36,18 @@ export async function initPoseDetection() {
     numHands: 2,
   });
 
+  // Initialize face landmarker (for expression / emotion analysis)
+  faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
+    baseOptions: {
+      modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task',
+      delegate: 'GPU',
+    },
+    runningMode: 'VIDEO',
+    outputFaceBlendshapes: true,
+    outputFacialTransformationMatrixes: false,
+    numFaces: 1,
+  });
+
   return true;
 }
 
@@ -43,6 +56,8 @@ export function detectPose(videoElement, timestamp) {
     poseLandmarks: null,
     leftHand: null,
     rightHand: null,
+    faceLandmarks: null,
+    blendshapes: null,
   };
 
   if (!poseLandmarker || !handLandmarker) return result;
@@ -68,6 +83,14 @@ export function detectPose(videoElement, timestamp) {
         } else if (handedness === 'Right') {
           result.leftHand = handResult.landmarks[i];
         }
+      }
+    }
+    // Face detection (blendshapes for emotion analysis)
+    if (faceLandmarker) {
+      const faceResult = faceLandmarker.detectForVideo(videoElement, timestamp);
+      if (faceResult.faceLandmarks?.length > 0) {
+        result.faceLandmarks = faceResult.faceLandmarks[0];
+        result.blendshapes = faceResult.faceBlendshapes?.[0]?.categories ?? null;
       }
     }
   } catch (e) {

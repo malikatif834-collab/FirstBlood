@@ -6,6 +6,12 @@ import { Renderer } from './renderer.js';
 import { ParticleSystem } from './particles.js';
 import { UI } from './ui.js';
 import { COLORS } from './constants.js';
+import { FaceEmotionEngine } from './emotion.js';
+import { BodyLanguageEngine } from './bodylanguage.js';
+import { SpeechEngine } from './speech.js';
+import { RppgEngine } from './rppg.js';
+import { Telemetry } from './telemetry.js';
+import { TelemetryPanel } from './telemetry-panel.js';
 
 // DOM elements
 const video = document.getElementById('camera');
@@ -16,6 +22,14 @@ const gestureEngine = new GestureEngine();
 const instrumentEngine = new InstrumentEngine();
 const particles = new ParticleSystem();
 const ui = new UI();
+
+// Intent analysis engines
+const emotionEngine = new FaceEmotionEngine();
+const bodyLangEngine = new BodyLanguageEngine();
+const speechEngine = new SpeechEngine();
+const rppgEngine = new RppgEngine();
+const telemetry = new Telemetry();
+const telemetryPanel = new TelemetryPanel();
 
 let renderer = null;
 let running = false;
@@ -71,11 +85,41 @@ ui.onStart(async () => {
 
     ui.startBtn.textContent = 'Loading AI models...';
 
-    // Init pose detection
+    // Init pose + face detection
     await initPoseDetection();
 
     // Init audio (must be triggered by user gesture)
     await instrumentEngine.init();
+
+    // Init rPPG offscreen canvas
+    rppgEngine.init();
+
+    // Init telemetry panel DOM
+    telemetryPanel.init();
+
+    // Wire telemetry signal events
+    emotionEngine.on('emotion:update', (e) => telemetry.onEmotion(e));
+    bodyLangEngine.on('bodylanguage:update', (e) => telemetry.onBodyLanguage(e));
+    speechEngine.on('speech:update', (e) => telemetry.onSpeech(e));
+    rppgEngine.on('rppg:update', (e) => telemetry.onRppg(e));
+    telemetry.on('telemetry:snapshot', (snap) => telemetryPanel.update(snap));
+
+    // Request microphone separately — speech analysis is optional
+    try {
+      const micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      await speechEngine.init(micStream);
+    } catch (e) {
+      console.warn('Microphone unavailable — speech analysis disabled');
+    }
+
+    // T key toggles telemetry panel
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 't' || e.key === 'T') {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+          telemetryPanel.toggle();
+        }
+      }
+    });
 
     // Set initial UI state
     ui.setMode(gestureEngine.getCurrentMode());
@@ -112,6 +156,12 @@ function loop(timestamp) {
 
   // Update gesture engine
   gestureEngine.update(landmarks, timestamp);
+
+  // Update intent analysis engines
+  emotionEngine.update(landmarks.blendshapes, timestamp);
+  bodyLangEngine.update(landmarks.poseLandmarks, timestamp);
+  speechEngine.update(timestamp);
+  rppgEngine.update(video, landmarks.faceLandmarks, timestamp);
 
   // Render
   renderer.clear();

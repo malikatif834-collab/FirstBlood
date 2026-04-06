@@ -54,6 +54,90 @@
 
     <!-- Help button -->
     <button id="help-btn" class="hidden" title="Gesture Guide (Space)">?</button>
+
+    <!-- Telemetry toggle button (shown when panel is hidden) -->
+    <button id="telemetry-btn" class="hidden" title="Intent Analysis Panel (T)">📊</button>
+
+    <!-- Intent / Telemetry Panel -->
+    <div id="telemetry-panel" class="hidden">
+      <div class="tp-header">
+        <span class="tp-title">INTENT ANALYSIS</span>
+        <div class="tp-controls">
+          <button id="tp-pin" title="Pin panel">📌</button>
+          <button id="tp-close" title="Close">×</button>
+        </div>
+      </div>
+
+      <!-- Emotion section -->
+      <section class="tp-section">
+        <div class="tp-section-title">
+          FACIAL EMOTION
+          <span id="tp-dominant-emotion" class="tp-dominant"></span>
+        </div>
+        <div id="tp-emotion-bars"></div>
+      </section>
+
+      <!-- Speech section -->
+      <section class="tp-section">
+        <div class="tp-section-title">VOICE &amp; SPEECH</div>
+        <div class="tp-row">
+          <span class="tp-label">Vol</span>
+          <div class="tp-bar-track">
+            <div class="tp-bar-fill" id="tp-vol-fill" style="background: linear-gradient(90deg,#00f0ff,#ff00ff)"></div>
+          </div>
+        </div>
+        <div class="tp-value-row">
+          <span class="tp-label">Pitch</span>
+          <span id="tp-pitch-val" class="tp-value">-- Hz</span>
+        </div>
+        <div class="tp-value-row">
+          <span class="tp-label">Rate</span>
+          <span id="tp-rate-val" class="tp-value">-- w/s</span>
+        </div>
+        <div id="tp-transcript" class="tp-transcript"></div>
+      </section>
+
+      <!-- Body language section -->
+      <section class="tp-section">
+        <div class="tp-section-title">BODY LANGUAGE</div>
+        <div class="tp-row">
+          <span class="tp-label">Open</span>
+          <div class="tp-bar-track">
+            <div class="tp-bar-fill" id="tp-openness-fill" style="background:#00f0ff"></div>
+          </div>
+          <span id="tp-openness-label" class="tp-value" style="min-width:52px">--</span>
+        </div>
+        <div class="tp-row">
+          <span class="tp-label">Lean</span>
+          <div class="tp-bar-track tp-bidir">
+            <div class="tp-center-line"></div>
+            <div id="tp-lean-fill" class="tp-lean-fill"></div>
+          </div>
+        </div>
+        <div class="tp-row">
+          <span class="tp-label">Slouch</span>
+          <div class="tp-bar-track">
+            <div class="tp-bar-fill" id="tp-slouch-fill" style="background:#ff8800"></div>
+          </div>
+        </div>
+        <div class="tp-value-row">
+          <span class="tp-label">Head tilt</span>
+          <span id="tp-tilt-val" class="tp-value">0°</span>
+        </div>
+      </section>
+
+      <!-- Heart rate section -->
+      <section class="tp-section">
+        <div class="tp-section-title">HEART RATE (rPPG)</div>
+        <div class="tp-bpm-row">
+          <span class="tp-bpm-heart">♥</span>
+          <span id="tp-bpm-val" class="tp-bpm-val">--</span>
+          <span class="tp-bpm-unit">BPM</span>
+          <span id="tp-rppg-conf" class="tp-conf-badge tp-conf-calibrating">calibrating</span>
+        </div>
+        <canvas id="tp-rppg-spark" width="220" height="36"></canvas>
+      </section>
+    </div>
   </div>
 
   <script type="module" src="/src/main.js"></script>
