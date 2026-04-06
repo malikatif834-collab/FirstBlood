@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>PrivacyShield — Vision AI Protection</title>
+  <script type="module" crossorigin src="/FirstBlood/assets/index-DYOohAeP.js"></script>
+  <link rel="stylesheet" crossorigin href="/FirstBlood/assets/index-CcJxj7_o.css">
+</head>
+<body>
+  <div id="app">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+      <div id="mode-indicator">
+        <span id="mode-icon">🥁</span>
+        <span id="mode-name">Drum Kit</span>
+      </div>
+      <div id="tuning-info">
+        <span id="root-note">C</span>
+        <span id="scale-name">Major</span>
+      </div>
+      <div id="fps-counter">-- FPS</div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+      <div id="splash-content">
+        <h1>PrivacyShield</h1>
+        <p>Vision AI Biometric Protection</p>
+        <div id="splash-instructions">
+          <p>Real-time face and voice obfuscation for live video calls</p>
+          <p>Blocks facial recognition &bull; Defeats voice fingerprinting</p>
+          <p>JARVIS threat analysis &bull; Always-on protection</p>
+        </div>
+        <button id="start-btn">Activate Shield</button>
+      </div>
+    </div>
+
+    <!-- Privacy Control Panel (collapsible, right side) -->
+    <div id="privacy-panel">
+      <button id="privacy-panel-toggle" title="Toggle panel">◀</button>
+
+      <div id="privacy-panel-inner">
+        <div class="panel-section">
+          <div class="panel-title">FACE PROTECTION</div>
+          <div class="face-mode-grid">
+            <button data-face-mode="off"         class="mode-btn">OFF</button>
+            <button data-face-mode="blur"        class="mode-btn active">BLUR</button>
+            <button data-face-mode="pixel"       class="mode-btn">PIXEL</button>
+            <button data-face-mode="avatar"      class="mode-btn">AVATAR</button>
+            <button data-face-mode="adversarial" class="mode-btn">ADVERSARIAL</button>
+          </div>
+          <div class="panel-stat">Status: <span id="face-status" class="stat-value">LOADING</span></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">VOICE PROTECTION</div>
+          <div class="slider-row">
+            <label>Pitch shift</label>
+            <input id="pitch-slider" type="range" min="-6" max="6" value="3" step="1">
+            <span id="pitch-label" class="stat-value">+3 st</span>
+          </div>
+          <div class="slider-row">
+            <label>Formant</label>
+            <input id="formant-slider" type="range" min="0.75" max="1.25" value="0.88" step="0.01">
+            <span id="formant-label" class="stat-value">0.88</span>
+          </div>
+          <div class="toggle-row">
+            <label for="disruptor-toggle">Spectral disruptor</label>
+            <input id="disruptor-toggle" type="checkbox" checked>
+          </div>
+          <div class="panel-stat">Status: <span id="voice-status" class="stat-value">OFFLINE</span></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">MANNERISM JITTER</div>
+          <div class="toggle-row">
+            <label for="jitter-toggle">Pose jitter</label>
+            <input id="jitter-toggle" type="checkbox" checked>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">ANALYSIS RISK</div>
+          <div class="panel-stat">Score: <span id="panel-score" class="stat-value">—</span></div>
+          <div class="panel-note">Risk estimate only. Server-side analysis cannot be detected.</div>
+        </div>
+
+        <div class="panel-section">
+          <button id="share-stream-btn" class="action-btn">Share Protected Stream</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gesture Guide (toggled with spacebar or ? button) -->
+    <div id="gesture-guide" class="hidden">
+      <div id="guide-content">
+        <h2>Shield Guide</h2>
+        <div class="guide-row"><span class="guide-gesture">BLUR / PIXEL</span><span class="guide-action">Obscure face region</span></div>
+        <div class="guide-row"><span class="guide-gesture">AVATAR</span><span class="guide-action">Replace face with synthetic avatar</span></div>
+        <div class="guide-row"><span class="guide-gesture">ADVERSARIAL</span><span class="guide-action">Imperceptible noise — breaks AI recognition</span></div>
+        <div class="guide-row"><span class="guide-gesture">Voice Pitch</span><span class="guide-action">Shift pitch to defeat voice fingerprinting</span></div>
+        <div class="guide-row"><span class="guide-gesture">Formant</span><span class="guide-action">Alter voice timbre independently</span></div>
+        <div class="guide-row"><span class="guide-gesture">Share Stream</span><span class="guide-action">Use protected stream in video calls</span></div>
+        <button id="guide-close">Got it</button>
+      </div>
+    </div>
+
+    <!-- Help button -->
+    <button id="help-btn" class="hidden" title="Shield Guide (Space)">?</button>
+  </div>
+
+</body>
+</html>
