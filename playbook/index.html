@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zarori — Deepfake to Deepfake Response Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400;1,8..60,500;1,8..60,600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<main class="paper">
+
+<!-- ============================================================
+     1 / COVER
+     ============================================================ -->
+<section class="page cover" data-screen-label="01 Cover">
+  <div class="cover__bg" aria-hidden="true"></div>
+
+  <header class="cover__top">
+    <div class="logo logo--lg">
+      <div class="logo__mark" aria-hidden="true"></div>
+      <div class="logo__text">ZARORI</div>
+    </div>
+    <div class="cover__meta">
+      <strong>Executive Security Framework</strong><br />
+      Document Series &middot; SMR&middot;01<br />
+      Edition Q2 2026 &middot; Confidential
+    </div>
+  </header>
+
+  <div>
+    <div class="cover__eyebrow"><span class="bar"></span>Executive Security Framework</div>
+    <h1 class="cover__title">
+      <span class="cover__title-line"><em>Deepfake</em> to Deepfake</span>
+      <span class="cover__title-line cover__title-line--last">Response Playbook<span class="period">.</span></span>
+    </h1>
+  </div>
+
+  <div class="cover__hero">
+    <p class="cover__deck">
+      An executive guide to detection, escalation, and containment of AI-generated threats — for leaders responsible for trust, identity, and operational continuity.
+    </p>
+    <div class="imgslot cover__imgslot">
+      <div class="imgslot__inner">
+        <div class="imgslot__icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M16 3l2 2-2 2M21 6h-5"/></svg>
+        </div>
+        <span class="imgslot__label">Cover &middot; Hero Image</span>
+        <span class="imgslot__title">Synthetic identity composite</span>
+        <span class="imgslot__hint">Recommended: abstract face / scanline / spectral mesh</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cover__footer">
+    <div class="stamp">
+      <div class="stamp__row">
+        <span>Prepared for</span>
+        <span class="stamp__val">Security Leadership Teams</span>
+      </div>
+      <div class="stamp__row">
+        <span>Classification</span>
+        <span class="stamp__val neon">For Executive Review</span>
+      </div>
+      <div class="stamp__row stamp__row--last">
+        <span>Distribution</span>
+        <span class="stamp__val">CISO &middot; CTO &middot; CSO &middot; Risk &amp; Audit</span>
+      </div>
+    </div>
+    <div class="cover__pageno">
+      <span class="pageno__num">01</span>
+      <span class="pageno__total">/13</span>
+    </div>
+  </footer>
+</section>
+
+
+<!-- ============================================================
+     2 / TOC
+     ============================================================ -->
+<section class="page toc" data-screen-label="02 Contents">
+  <div class="page__rule">
+    <span class="page__rule-label">Contents</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">02 / 13</span>
+  </div>
+
+  <div class="toc__head">
+    <span class="eyebrow">Five chapters</span>
+    <h2 class="toc__title">A field guide for the first <em>thirty minutes</em>.</h2>
+  </div>
+
+  <ol class="toc__list">
+    <li class="toc__item">
+      <a href="#sec1">
+        <span class="toc__num">01</span>
+        <span>
+          <span class="toc__heading">The Evolution of Synthetic Media Threats</span>
+          <span class="toc__sub">From direct fraud to strategic infiltration</span>
+        </span>
+        <span class="toc__page">P. 04</span>
+      </a>
+    </li>
+    <li class="toc__item">
+      <a href="#sec2">
+        <span class="toc__num">02</span>
+        <span>
+          <span class="toc__heading">Why Visual and Audio Trust No Longer Works</span>
+          <span class="toc__sub">Understanding the breakdown of trust-based security controls</span>
+        </span>
+        <span class="toc__page">P. 05</span>
+      </a>
+    </li>
+    <li class="toc__item">
+      <a href="#sec3">
+        <span class="toc__num">03</span>
+        <span>
+          <span class="toc__heading">Strategic Considerations for Detection</span>
+          <span class="toc__sub">Implementing controls across operational environments</span>
+        </span>
+        <span class="toc__page">P. 06</span>
+      </a>
+    </li>
+    <li class="toc__item">
+      <a href="#sec4">
+        <span class="toc__num">04</span>
+        <span>
+          <span class="toc__heading">Building an Effective Incident Response Playbook</span>
+          <span class="toc__sub">Structured response for synthetic media events</span>
+        </span>
+        <span class="toc__page">P. 09</span>
+      </a>
+    </li>
+    <li class="toc__item">
+      <a href="#sec5">
+        <span class="toc__num">05</span>
+        <span>
+          <span class="toc__heading">The Path Forward</span>
+          <span class="toc__sub">Preparing your organization for emerging synthetic media risk</span>
+        </span>
+        <span class="toc__page">P. 11</span>
+      </a>
+    </li>
+  </ol>
+
+  <aside class="toc__aside">
+    <div class="toc__aside-bar"></div>
+    <p>
+      This playbook is structured to be read end-to-end by leadership and used as an operating reference by the SOC. Each section closes with a principle your team can act on the same day.
+    </p>
+  </aside>
+</section>
+
+
+<!-- ============================================================
+     3 / INTRODUCTION
+     ============================================================ -->
+<section class="page intro" data-screen-label="03 Introduction">
+  <div class="page__rule">
+    <span class="page__rule-label">Introduction</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">03 / 13</span>
+  </div>
+
+  <div class="intro__hero">
+    <span class="eyebrow">The Critical Shift</span>
+    <p class="intro__pull">
+      When synthetic media enters trusted workflows, the <em>damage is done</em> before detection catches up.
+    </p>
+  </div>
+
+  <div class="intro__body">
+    <div class="intro__col">
+      <p class="lede">
+        AI-generated audio and video content is now being used to bypass established controls and gain unauthorized access inside organizations. Security teams are encountering manipulated media during password resets, access recovery, internal meetings, and executive communications.
+      </p>
+      <p>
+        These incidents exploit trust-based processes and security exceptions that sit outside traditional technical controls. This shift exposes a critical gap in many security programs. Systems still assume that <strong>seeing or hearing</strong> someone provides sufficient assurance. <em>Synthetic media breaks that assumption.</em>
+      </p>
+      <p>
+        This playbook outlines how synthetic media threats have evolved, why traditional trust models fail, and how organizations can move from ad hoc reaction to <strong>structured detection, response, and containment</strong> across internal environments.
+      </p>
+    </div>
+
+    <div class="intro__stats">
+      <div class="stat">
+        <span class="stat__label">Likely manipulation</span>
+        <span class="stat__value">68<span class="stat__unit">%</span></span>
+        <span class="stat__caption">of video and audio content in targeted attacks</span>
+      </div>
+      <div class="stat__divider"></div>
+      <div class="stat">
+        <span class="stat__label">Growth rate</span>
+        <span class="stat__value">3<span class="stat__unit">×</span></span>
+        <span class="stat__caption">increase in synthetic media incidents year-over-year</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro__footer">
+    <span class="intro__foot-label">Critical Shift</span>
+    <p>
+      Synthetic media attacks have transitioned from isolated fraud events to systematic trust-boundary exploitation. Organizations must adapt their security posture accordingly.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     4 / SECTION ONE — EVOLUTION
+     ============================================================ -->
+<section class="page" id="sec1" data-screen-label="04 Section 1 — Evolution">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 01</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">04 / 13</span>
+  </div>
+
+  <header class="section__head">
+    <div class="section__num-block">
+      <span class="section__num">01</span>
+      <span class="section__num-bar"></span>
+    </div>
+    <div class="section__head-text">
+      <span class="eyebrow">The Evolution of Synthetic Media Threats</span>
+      <h2 class="section__title">From direct fraud<br />to <em>strategic infiltration</em>.</h2>
+    </div>
+  </header>
+
+  <p class="lede section__lede">
+    Early synthetic media activity focused on direct financial theft. Attackers impersonated senior executives to authorize payments or extract sensitive information. <em>That model has expanded significantly.</em>
+  </p>
+
+  <p class="section__para">
+    Modern synthetic media attacks now serve multiple purposes within traditional cybersecurity attack vectors. Understanding these vectors is essential for building effective defenses.
+  </p>
+
+  <div class="vector-table">
+    <div class="vector-table__head">
+      <span>Attack vector</span>
+      <span>Description</span>
+      <span>Impact</span>
+    </div>
+    <div class="vector">
+      <div class="vector__name"><span class="vector__idx">A1</span><h3>Account Escalation</h3></div>
+      <p class="vector__desc">Bypassing authentication systems using synthesized voice or video to clear identity recovery checkpoints.</p>
+      <span class="vector__impact"><span class="impact-dot impact-dot--high"></span>Unauthorized privileged access</span>
+    </div>
+    <div class="vector">
+      <div class="vector__name"><span class="vector__idx">A2</span><h3>Reconnaissance</h3></div>
+      <p class="vector__desc">Gathering intelligence through social engineering with fabricated identities operating across channels.</p>
+      <span class="vector__impact"><span class="impact-dot impact-dot--med"></span>Information leakage, targeting data</span>
+    </div>
+    <div class="vector">
+      <div class="vector__name"><span class="vector__idx">A3</span><h3>Lateral Movement</h3></div>
+      <p class="vector__desc">Moving through network systems after initial compromise by impersonating internal staff to expand access.</p>
+      <span class="vector__impact"><span class="impact-dot impact-dot--high"></span>Broadened breach scope</span>
+    </div>
+    <div class="vector">
+      <div class="vector__name"><span class="vector__idx">A4</span><h3>Trust Exploitation</h3></div>
+      <p class="vector__desc">Undermining verification processes in trusted channels — meetings, approvals, and exception handling.</p>
+      <span class="vector__impact"><span class="impact-dot impact-dot--high"></span>Control bypass, data exfiltration</span>
+    </div>
+  </div>
+
+  <p class="section__para">
+    Organizations must recognize that synthetic media threats have matured. Attackers now combine AI-generated content with traditional social engineering tactics to create <strong>multi-layered attacks</strong> that are significantly harder to detect and defend against.
+  </p>
+
+  <p class="section__close">
+    Synthetic media no longer represents a single failure point. It now cuts across <em>identity, access, and communications controls</em> — creating risk that spans both technical systems and human decision-making.
+  </p>
+</section>
+
+
+<!-- ============================================================
+     5 / SECTION TWO — TRUST
+     ============================================================ -->
+<section class="page" id="sec2" data-screen-label="05 Section 2 — Trust">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 02</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">05 / 13</span>
+  </div>
+
+  <header class="section__head">
+    <div class="section__num-block">
+      <span class="section__num">02</span>
+      <span class="section__num-bar"></span>
+    </div>
+    <div class="section__head-text">
+      <span class="eyebrow">Why Visual &amp; Audio Trust No Longer Works</span>
+      <h2 class="section__title">The control was<br /><em>your eyes</em>. The control failed.</h2>
+    </div>
+  </header>
+
+  <p class="lede section__lede">
+    Many organizations built identity recovery and exception handling around a simple assumption: <em>if you can see and hear the person, you can trust who they are.</em>
+  </p>
+
+  <p class="section__para">
+    Consider a typical scenario. An employee fails a password reset or biometric check. Standard procedure escalates the issue to a manager for visual confirmation over a video call. The manager is asked: <em>Is this the person who works for you?</em> For years, that step provided sufficient assurance to restore access.
+  </p>
+  <p class="section__para">
+    That same process now introduces risk. The individual on the screen may not be the employee at all, but a convincing AI-generated impersonation. What was designed as a safeguard becomes an entry point — not because the process failed, <strong>but because the trust model behind it no longer holds</strong>.
+  </p>
+
+  <div class="trust__split">
+    <div class="trust__col trust__col--old">
+      <div class="trust__col-label"><span class="trust__col-tag">Then</span> Traditional Assumption</div>
+      <ul>
+        <li><span class="trust__bullet"></span>Visual confirmation equals identity.</li>
+        <li><span class="trust__bullet"></span>Manager approval restores access.</li>
+        <li><span class="trust__bullet"></span>Voice pattern signals authenticity.</li>
+      </ul>
+    </div>
+    <div class="trust__col trust__col--new">
+      <div class="trust__col-label"><span class="trust__col-tag trust__col-tag--neon">Now</span> Synthetic Media Reality</div>
+      <ul>
+        <li><span class="trust__bullet trust__bullet--neon"></span>Visual confirmation can be entirely synthetic.</li>
+        <li><span class="trust__bullet trust__bullet--neon"></span>Managers can be impersonated in real time.</li>
+        <li><span class="trust__bullet trust__bullet--neon"></span>Voice can be cloned with minimal sample audio.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="trust__bridge">
+    As recent industry reports indicate, a majority of CISOs identify <em>human risk</em> as their organization's most significant cyber vulnerability. The convergence of synthetic media capabilities with social engineering represents an unprecedented challenge to traditional security frameworks.
+  </p>
+
+  <div class="trust__stats">
+    <div class="bigstat">
+      <div class="bigstat__num">66<span>%</span></div>
+      <div>
+        <span class="bigstat__label">Human risk factor</span>
+        <span class="bigstat__caption">of CISOs say human risk is their greatest cyber vulnerability.</span>
+      </div>
+    </div>
+    <div class="bigstat bigstat--alt">
+      <div class="bigstat__num">62<span>%</span></div>
+      <div>
+        <span class="bigstat__label">Executive targeting</span>
+        <span class="bigstat__caption">of security professionals anticipate executive targeting.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout--wide">
+    <span class="callout__label">Key Insight</span>
+    <p>
+      This shift matters because verification steps sit <em>outside traditional security controls</em>. They rely on human judgment rather than technical enforcement.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     6 / SECTION THREE — STRATEGIC CONSIDERATIONS
+     ============================================================ -->
+<section class="page" id="sec3" data-screen-label="06 Section 3 — Strategy">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 03</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">06 / 13</span>
+  </div>
+
+  <header class="section__head">
+    <div class="section__num-block">
+      <span class="section__num">03</span>
+      <span class="section__num-bar"></span>
+    </div>
+    <div class="section__head-text">
+      <span class="eyebrow">Strategic Considerations for Detection</span>
+      <h2 class="section__title">Cover the environments<br />where <em>trust is exercised</em>.</h2>
+    </div>
+  </header>
+
+  <p class="lede section__lede">
+    Effective synthetic media controls require coverage across multiple operational environments. Risk does not sit in a single system or channel, and detection strategies should reflect <em>how media moves through the organization</em>.
+  </p>
+
+  <h3 class="subhead">Protect the environments where trust is exercised</h3>
+  <p class="section__para">
+    Organizations typically need to account for three distinct environments, each with different risk profiles.
+  </p>
+
+  <div class="envs">
+    <div class="env env--high">
+      <div class="env__index">
+        <span class="env__index-num">01</span>
+        <span class="env__index-tag">High Control</span>
+      </div>
+      <div class="env__body">
+        <h4>Production Environment</h4>
+        <p>Customer-facing production systems are typically the most mature from a security perspective. They are tightly controlled, monitored, and tested because they support live products and services. While reputational and financial stakes are high, the attack surface is usually well understood and comparatively well defended.</p>
+      </div>
+      <div class="env__bar"></div>
+    </div>
+    <div class="env env--mid">
+      <div class="env__index">
+        <span class="env__index-num">02</span>
+        <span class="env__index-tag">Elevated Risk</span>
+      </div>
+      <div class="env__body">
+        <h4>Internal Infrastructure</h4>
+        <p>Employee laptops, mobile devices, collaboration tools, and internal communications form a broad and often unevenly protected attack surface. Identity verification, access recovery, and exception handling often rely on judgment rather than enforcement, making this a prime entry point.</p>
+      </div>
+      <div class="env__bar"></div>
+    </div>
+    <div class="env env--crit">
+      <div class="env__index">
+        <span class="env__index-num">03</span>
+        <span class="env__index-tag">Critical</span>
+      </div>
+      <div class="env__body">
+        <h4>Contact Centers &amp; Service Operations</h4>
+        <p>These environments combine real-time interaction, identity verification, and account authority. Decisions are made quickly, often under pressure, and frequently rely on voice or visual confirmation. As agentic AI increases, these sit at the intersection of fraud, identity, and security risk.</p>
+      </div>
+      <div class="env__bar"></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout__label">Operating Principle</span>
+    <p>Most attacks don't breach production systems directly. They exploit the <em>human-dependent verification layers</em> that sit in front of them — internal communications, identity recovery, and access approvals.</p>
+  </div>
+
+  <h3 class="subhead">Focus monitoring on <em>high-impact</em> scenarios</h3>
+  <p class="section__para">
+    Not all interactions carry the same risk. Certain scenarios consistently justify enhanced monitoring due to their authority, reach, or downstream impact. Executive communications often involve access to sensitive information or decision-making authority. Financial authorization workflows present direct monetary exposure. Technical discussions referencing credentials, system access, or configuration changes can enable broader compromise.
+  </p>
+
+  <div class="matrix">
+    <div class="matrix__head">
+      <span class="subhead subhead--inline">Risk Assessment Matrix</span>
+      <span class="matrix__sub">Impact &times; Frequency</span>
+    </div>
+    <div class="matrix__grid">
+      <div class="matrix__yaxis">
+        <span>Catastrophic</span>
+        <span>Severe</span>
+        <span>Critical</span>
+        <span>Moderate</span>
+      </div>
+      <div class="matrix__plot">
+        <div class="matrix__row matrix__row--cat">
+          <span class="matrix__chip">Financial Authorization Fraud</span>
+          <span class="matrix__zone"></span>
+          <span class="matrix__zone"></span>
+        </div>
+        <div class="matrix__row matrix__row--sev">
+          <span class="matrix__chip">Access Escalation via Impersonation</span>
+          <span class="matrix__chip">Executive Impersonation</span>
+          <span class="matrix__zone"></span>
+        </div>
+        <div class="matrix__row matrix__row--cri">
+          <span class="matrix__zone"></span>
+          <span class="matrix__chip">Identity Verification Bypass</span>
+          <span class="matrix__chip">Credential Configuration Impersonation</span>
+        </div>
+        <div class="matrix__row matrix__row--mod">
+          <span class="matrix__zone"></span>
+          <span class="matrix__zone"></span>
+          <span class="matrix__chip">Hiring Impersonation</span>
+        </div>
+        <div class="matrix__xaxis">
+          <span>Low frequency</span>
+          <span>Medium frequency</span>
+          <span>High frequency</span>
+        </div>
+      </div>
+    </div>
+    <p class="matrix__principle"><strong>Prioritization Principle &mdash;</strong> High-frequency incidents aren't always high-risk. Prioritize response resources around scenarios with the greatest <em>downstream consequence</em>.</p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     7 / DETECTION + CHECKLIST
+     ============================================================ -->
+<section class="page" data-screen-label="07 Section 3 — Detection Checklist">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 03 &middot; cont.</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">07 / 13</span>
+  </div>
+
+  <h3 class="subhead">Extend detection beyond <em>live interactions</em></h3>
+  <p class="section__para">
+    Organizations increasingly encounter manipulated media through shared files and stored content. Detection should include images, audio, and video received via email attachments, collaboration platforms, and other internal file-sharing channels. <strong>Any point where employees consume or act on media content represents a potential trust boundary.</strong>
+  </p>
+
+  <div class="checklist">
+
+    <!-- HERO -->
+    <div class="checklist__hero">
+      <div>
+        <span class="checklist__hero-eyebrow">Pre-Flight Checklist &middot; Detection Coverage</span>
+        <h3>Synthetic media <em>detection coverage</em>, end&nbsp;to&nbsp;end.</h3>
+        <p>A field reference for assessing whether detection extends across every place media is received, stored, shared, and acted on. Map each control to a named owner, a system, and a measurable signal.</p>
+      </div>
+      <div class="checklist__metrics">
+        <div class="checklist__metric">
+          <span class="checklist__metric-label">Controls</span>
+          <span class="checklist__metric-value">15<sub>items</sub></span>
+        </div>
+        <div class="checklist__metric checklist__metric--accent">
+          <span class="checklist__metric-label">Domains</span>
+          <span class="checklist__metric-value">04<sub>groups</sub></span>
+        </div>
+        <div class="checklist__metric">
+          <span class="checklist__metric-label">Cadence</span>
+          <span class="checklist__metric-value">Q1<sub>review</sub></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="checklist__legend">
+      <span class="checklist__legend-title">How to read this</span>
+      <span class="checklist__legend-item"><span class="checklist__legend-dot"></span>Required &mdash; SOC owns implementation</span>
+      <span class="checklist__legend-item"><span class="checklist__legend-dot checklist__legend-dot--gray"></span>Recommended &mdash; partner team supports</span>
+      <span class="checklist__legend-item checklist__legend-item--right"><span class="checklist__legend-id">A·01</span>Each item carries a control ID</span>
+    </div>
+
+    <!-- GROUPS -->
+    <div class="checklist__cols">
+
+      <!-- A -->
+      <div class="checklist__group checklist__group--accent">
+        <header class="checklist__group-head">
+          <div class="checklist__group-letter">A</div>
+          <div class="checklist__group-meta">
+            <span class="checklist__group-label">Group A &middot; Live Surface</span>
+            <span class="checklist__group-name">Collaboration platforms</span>
+          </div>
+          <span class="checklist__group-count"><strong>04</strong>controls</span>
+        </header>
+        <ul>
+          <li><span class="checklist__id">A·01</span>Monitor media shared in Slack, Teams, and internal messaging.</li>
+          <li><span class="checklist__id">A·02</span>Include all file-sharing and collaboration tools in monitoring scope.</li>
+          <li><span class="checklist__id">A·03</span>Enable automated scanning of uploaded media files.</li>
+          <li><span class="checklist__id">A·04</span>Apply detection to recorded meetings and video conferences.</li>
+        </ul>
+      </div>
+
+      <!-- B -->
+      <div class="checklist__group">
+        <header class="checklist__group-head">
+          <div class="checklist__group-letter">B</div>
+          <div class="checklist__group-meta">
+            <span class="checklist__group-label">Group B &middot; At Rest</span>
+            <span class="checklist__group-name">Stored &amp; archived content</span>
+          </div>
+          <span class="checklist__group-count"><strong>04</strong>controls</span>
+        </header>
+        <ul>
+          <li><span class="checklist__id">B·01</span>Review stored media in internal drives and cloud storage.</li>
+          <li><span class="checklist__id">B·02</span>Implement periodic retroactive scanning of archived content.</li>
+          <li><span class="checklist__id">B·03</span>Scan images received via email attachments.</li>
+          <li><span class="checklist__id">B·04</span>Analyze audio files shared internally or externally.</li>
+        </ul>
+      </div>
+
+      <!-- C -->
+      <div class="checklist__group">
+        <header class="checklist__group-head">
+          <div class="checklist__group-letter">C</div>
+          <div class="checklist__group-meta">
+            <span class="checklist__group-label">Group C &middot; Workflow</span>
+            <span class="checklist__group-name">Trust &amp; decision boundaries</span>
+          </div>
+          <span class="checklist__group-count"><strong>04</strong>controls</span>
+        </header>
+        <ul>
+          <li><span class="checklist__id">C·01</span>Review video files before internal distribution or decision-making.</li>
+          <li><span class="checklist__id">C·02</span>Identify where employees consume or act on media content.</li>
+          <li><span class="checklist__id">C·03</span>Treat each consumption point as a potential trust boundary.</li>
+          <li><span class="checklist__id">C·04</span>Map media flow through approval and decision workflows.</li>
+        </ul>
+      </div>
+
+      <!-- D -->
+      <div class="checklist__group checklist__group--accent">
+        <header class="checklist__group-head">
+          <div class="checklist__group-letter">D</div>
+          <div class="checklist__group-meta">
+            <span class="checklist__group-label">Group D &middot; Human Layer</span>
+            <span class="checklist__group-name">Awareness &amp; visibility</span>
+          </div>
+          <span class="checklist__group-count"><strong>03</strong>controls</span>
+        </header>
+        <ul>
+          <li><span class="checklist__id">D·01</span>Ensure teams understand when content is AI-generated or manipulated.</li>
+          <li><span class="checklist__id">D·02</span>Provide clear labeling or flags for synthetic media.</li>
+          <li><span class="checklist__id">D·03</span>Define guidance for handling suspicious but non-malicious AI content.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- FOOTER PRINCIPLE -->
+    <div class="checklist__footer">
+      <div class="checklist__footer-icon">!</div>
+      <div class="checklist__footer-text">
+        <span class="checklist__footer-eyebrow">Operating Principle</span>
+        <strong>Audit your coverage quarterly.</strong>
+        <span>Each item above should map to a named owner, a control system, and a measurable signal in the SOC. A control without a signal is not a control &mdash; it is an assumption.</span>
+      </div>
+      <div class="checklist__footer-tally">
+        <strong>15</strong>
+        <span>Total Controls</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     8 / SECTION FOUR — RESPONSE PLAYBOOK
+     ============================================================ -->
+<section class="page" id="sec4" data-screen-label="08 Section 4 — Response">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 04</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">08 / 13</span>
+  </div>
+
+  <header class="section__head">
+    <div class="section__num-block">
+      <span class="section__num">04</span>
+      <span class="section__num-bar"></span>
+    </div>
+    <div class="section__head-text">
+      <span class="eyebrow">Building an Effective Incident Response Playbook</span>
+      <h2 class="section__title">Detection alone<br />is <em>not enough</em>.</h2>
+    </div>
+  </header>
+
+  <p class="lede section__lede">
+    An effective response to synthetic media incidents starts with accepting a basic reality: <em>detection alone is not enough.</em> Organizations need clear, repeatable actions that teams can follow when manipulated audio or video appears in live workflows.
+  </p>
+
+  <div class="callout">
+    <span class="callout__label">Core Principle</span>
+    <p>The goal of a response playbook is <em>operational control</em>. It should help teams act quickly, preserve evidence, and limit downstream impact without overreacting or relying on ad hoc judgment.</p>
+  </div>
+
+  <h3 class="subhead">Step 1 &middot; Integrate real-time detection into core security systems</h3>
+  <p class="section__para">
+    Deploy detection capabilities across all communication channels. Feed signals to your SIEM for centralized monitoring and connect to your SOC for immediate analyst response. Detection works best when it fits into existing security operations rather than sitting in isolation.
+  </p>
+  <p class="section__para">
+    From an operational standpoint, <strong>early visibility matters more than perfect certainty</strong>. A timely signal allows teams to slow down decisions, introduce verification steps, and prevent trust-based escalation before damage occurs.
+  </p>
+
+  <div class="roadmap">
+    <div class="roadmap__phase">
+      <span class="roadmap__phase-label">Phase 01</span>
+      <span class="roadmap__phase-name">Deploy</span>
+      <p>Roll out detection across communication channels — voice, video, and shared media.</p>
+    </div>
+    <div class="roadmap__arrow" aria-hidden="true"></div>
+    <div class="roadmap__phase">
+      <span class="roadmap__phase-label">Phase 02</span>
+      <span class="roadmap__phase-name">Aggregate</span>
+      <p>Feed every signal into the SIEM so detection lives alongside existing telemetry.</p>
+    </div>
+    <div class="roadmap__arrow" aria-hidden="true"></div>
+    <div class="roadmap__phase">
+      <span class="roadmap__phase-label">Phase 03</span>
+      <span class="roadmap__phase-name">Operate</span>
+      <p>Connect to SOC workflows so analysts can triage and respond in real time.</p>
+    </div>
+  </div>
+
+  <h3 class="subhead">Response tiers &mdash; <em>every signal needs a next step</em></h3>
+  <p class="section__para">
+    Detection is only useful if it triggers a defined action. Response should scale proportionally — from logging low-confidence signals to activating full incident response when business impact is confirmed.
+  </p>
+
+  <div class="tiers">
+    <div class="tier tier--1">
+      <div class="tier__num">01</div>
+      <div>
+        <span class="tier__signal">Low-confidence signal</span>
+        <div class="tier__head"><h4>Monitor &amp; Record</h4></div>
+      </div>
+      <p>Log the interaction and monitor for patterns. Record the event for review and trend analysis. The objective is visibility, not disruption — these incidents help teams understand the scale of synthetic media issues without interrupting normal operations.</p>
+    </div>
+    <div class="tier tier--2">
+      <div class="tier__num">02</div>
+      <div>
+        <span class="tier__signal">Identity uncertainty</span>
+        <div class="tier__head"><h4>Notify &amp; Verify</h4></div>
+      </div>
+      <p>Notify the SOC team and introduce an authentication challenge before continuing the interaction. The goal is to slow decision-making and reintroduce verification without immediately escalating to containment. Soft authentication methods apply here.</p>
+    </div>
+    <div class="tier tier--3">
+      <div class="tier__num">03</div>
+      <div>
+        <span class="tier__signal">Verified impersonation</span>
+        <div class="tier__head"><h4>Contain &amp; Reset</h4></div>
+      </div>
+      <p>Suspend the affected account and reset associated credentials immediately. Restrict access paths and terminate the suspicious communication. These actions prevent further exposure while teams assess whether the incident reflects a broader compromise.</p>
+    </div>
+    <div class="tier tier--4">
+      <div class="tier__num">04</div>
+      <div>
+        <span class="tier__signal">Confirmed business impact</span>
+        <div class="tier__head"><h4>Full Incident Response</h4></div>
+      </div>
+      <p>Treat as an active security breach. Isolate affected systems, activate the full incident response team, and notify executive leadership. Focus shifts from verification to containment and recovery, using the same rigor applied to confirmed security breaches.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     9 / IMMEDIATE PROTOCOLS
+     ============================================================ -->
+<section class="page" data-screen-label="09 Section 4 — Protocols">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 04 &middot; cont.</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">09 / 13</span>
+  </div>
+
+  <h3 class="subhead">Immediate response protocols for <em>live incidents</em></h3>
+  <p class="section__para">
+    When synthetic media detection triggers during a live interaction, teams need clear guidance on what happens next. The following steps provide a structured approach.
+  </p>
+
+  <div class="protocols">
+
+    <div class="proto">
+      <div class="proto__letter">A</div>
+      <div class="proto__body">
+        <h4>Preserve Evidence</h4>
+        <p>The first priority should always be evidence preservation. Recording the call or meeting ensures there is material for review, investigation, or regulatory reporting. Unlike many cyber events, <strong>synthetic media incidents can disappear the moment an interaction ends</strong>. Ensure recording capabilities are active and accessible.</p>
+      </div>
+    </div>
+
+    <div class="proto">
+      <div class="proto__letter">B</div>
+      <div class="proto__body">
+        <h4>Multi-Channel Notification</h4>
+        <p>All participants should be informed that a potential manipulated interaction has been identified, and the incident response team should be alerted. Teams should avoid relying on a single meeting host to respond — that role itself could be compromised.</p>
+      </div>
+    </div>
+
+    <div class="proto">
+      <div class="proto__letter">C</div>
+      <div class="proto__body">
+        <h4>Implement Authentication Challenges</h4>
+        <p>Response playbooks should define authentication challenges that can be applied immediately. Tier the challenge to the risk level of the interaction.</p>
+
+        <div class="auth">
+          <div class="auth__col">
+            <span class="auth__label">Soft Authentication &mdash; lower risk</span>
+            <p>Used to slow the interaction and re-route trust through a verified channel.</p>
+            <blockquote>"I will call you back on a verified number."</blockquote>
+            <blockquote>"Let me confirm through an alternate channel."</blockquote>
+          </div>
+          <div class="auth__col auth__col--hard">
+            <span class="auth__label">Hard Authentication &mdash; higher risk</span>
+            <p>For sensitive scenarios, escalate verification beyond what the live channel can provide.</p>
+            <ul>
+              <li>Request additional credentials.</li>
+              <li>Require secondary approval from another authority.</li>
+              <li>Demand in-person verification before proceeding.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="subhead">Scaling response to <em>risk</em></h3>
+  <p class="section__para">
+    Mature programs define response tiers based on potential impact rather than treating every incident as a full breach. Your response should scale based on the potential impact and the sensitivity of the interaction. These steps should reflect the organization's risk tolerance and the specific context of each event.
+  </p>
+
+  <div class="bigstats">
+    <div class="bigstat">
+      <div class="bigstat__num"><span class="lt">&lt;</span>5<span>min</span></div>
+      <div>
+        <span class="bigstat__label">Target Response Time</span>
+        <span class="bigstat__caption">from detection to initial containment action.</span>
+      </div>
+    </div>
+    <div class="bigstat bigstat--alt">
+      <div class="bigstat__num">100<span>%</span></div>
+      <div>
+        <span class="bigstat__label">Documentation Required</span>
+        <span class="bigstat__caption">all incidents must be logged for pattern analysis.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     10 / SECTION FIVE — PATH FORWARD
+     ============================================================ -->
+<section class="page forward" id="sec5" data-screen-label="10 Section 5 — Path Forward">
+  <div class="page__rule">
+    <span class="page__rule-label">Section 05</span>
+    <span class="page__rule-mid"></span>
+    <span class="page__rule-meta">10 / 13</span>
+  </div>
+
+  <header class="section__head">
+    <div class="section__num-block">
+      <span class="section__num">05</span>
+      <span class="section__num-bar"></span>
+    </div>
+    <div class="section__head-text">
+      <span class="eyebrow">The Path Forward</span>
+      <h2 class="section__title">Treat synthetic media<br />as a <em>core security discipline</em>.</h2>
+    </div>
+  </header>
+
+  <p class="lede section__lede">
+    Synthetic media threats now cut across <em>identity, access, communications, and incident response</em>. Organizations must address them as part of core security planning, not as an afterthought.
+  </p>
+
+  <p>
+    Effective preparation starts with <strong>integration</strong>. Teams should incorporate synthetic media detection into existing communication systems and then feed those AI manipulation signals into security platforms, alongside controls for malware, phishing, and unauthorized access. This approach avoids creating parallel processes and supports a consistent response framework.
+  </p>
+  <p>
+    Organizations also need <strong>tiered response protocols</strong> that scale with risk. Clear thresholds help teams act quickly without overreacting. Training matters as well — staff need to understand that visual and audio confirmation alone no longer provides reliable assurance, especially in trusted communication channels.
+  </p>
+  <p>
+    Finally, planning should account for scenarios where manipulated media appears in <em>familiar workflows</em> — internal meetings, customer interactions, or executive communications. These are often the hardest incidents to recognize and the most costly to mishandle.
+  </p>
+
+  <div class="actions">
+    <div class="actions__col">
+      <header>
+        <span class="actions__tag">I</span>
+        <h3>Immediate Actions</h3>
+      </header>
+      <ul>
+        <li>Audit current trust-based verification processes.</li>
+        <li>Identify highest-risk environments.</li>
+        <li>Establish detection integration points.</li>
+        <li>Define response tiers and escalation criteria.</li>
+      </ul>
+    </div>
+    <div class="actions__col actions__col--strategic">
+      <header>
+        <span class="actions__tag actions__tag--neon">II</span>
+        <h3>Strategic Priorities</h3>
+      </header>
+      <ul>
+        <li>Build awareness training programs.</li>
+        <li>Implement continuous monitoring.</li>
+        <li>Develop detection partnerships.</li>
+        <li>Create feedback loops for accuracy.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="closing">
+    <span class="closing__label">The Bigger Picture</span>
+    <p>
+      The focus is not only on protecting systems and data, but on <em>preserving trust in digital communication</em> where decisions are made. Organizations that address synthetic media risk now will be better positioned to maintain operational control as incidents increase.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     11 / BACK COVER
+     ============================================================ -->
+<section class="page back" data-screen-label="11 Back Cover">
+  <div class="back__bg" aria-hidden="true"></div>
+
+  <div class="back__top">
+    <div class="logo logo--lg">
+      <div class="logo__mark" aria-hidden="true"></div>
+      <div class="logo__text">ZARORI</div>
+    </div>
+    <span class="back__meta">11 / 13 &middot; END OF PLAYBOOK</span>
+  </div>
+
+  <div class="back__hero">
+    <div>
+      <span class="eyebrow">Synthetic Media Attacks Are Here</span>
+      <h2 class="back__title">Is your incident <em>response</em> <span class="back__title-emph">ready</span>?</h2>
+
+      <p class="back__deck">
+        The next thirty minutes after a synthetic media event determines whether the incident is contained or compounded. This playbook is a working reference — read it end-to-end with leadership, then operationalize it inside your SOC.
+      </p>
+
+      <div class="back__signoff">
+        <span class="back__signoff-label">Issued by</span>
+        <span class="back__signoff-val">Zarori &middot; Executive Security Research</span>
+      </div>
+    </div>
+    <div class="imgslot back__imgslot">
+      <div class="imgslot__inner">
+        <div class="imgslot__icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5 5l14 14M19 5L5 19"/></svg>
+        </div>
+        <span class="imgslot__label">Closing imagery</span>
+        <span class="imgslot__title">Visual close mark</span>
+        <span class="imgslot__hint">Recommended: signal / spectrogram / waveform</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="back__foot">
+    <div class="back__foot-block">
+      <span class="back__foot-label">Web</span>
+      <span class="back__foot-val">zarori.ai</span>
+    </div>
+    <div class="back__foot-block">
+      <span class="back__foot-label">Contact</span>
+      <span class="back__foot-val">info@zarori.ai</span>
+    </div>
+    <div class="back__foot-block">
+      <span class="back__foot-label">Series</span>
+      <span class="back__foot-val">SMR · Q2 2026</span>
+    </div>
+    <div class="back__foot-block back__foot-block--last">
+      <span class="back__foot-label">Status</span>
+      <span class="back__foot-val">Confidential</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
